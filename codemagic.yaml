@@ -7,8 +7,20 @@ workflows:
     scripts:
       - name: Locate Flutter App & Build Release APK
         script: |
-          cd "welfare_scheme_assistant_project (1)/flutter_app"
-          flutter create . --project-name welfare_scheme_assistant
+          set -e
+          cd "wlfare schem/flutter_app"
+          cp pubspec.yaml /tmp/pubspec.yaml.bak
+          cp -r lib /tmp/lib_bak
+          flutter create . --platforms=android --project-name welfare_scheme_assistant
+          cp /tmp/pubspec.yaml.bak pubspec.yaml
+          rm -rf lib && cp -r /tmp/lib_bak lib
+          python3 -c '
+          p = "android/app/src/main/AndroidManifest.xml"
+          s = open(p).read()
+          perm = "    <uses-permission android:name=\"android.permission.INTERNET\"/>\n"
+          if "android.permission.INTERNET" not in s:
+              open(p, "w").write(s.replace("<application", perm + "    <application", 1))
+          '
           flutter pub get
           flutter build apk --release --dart-define=API_BASE_URL=https://welfare-schemeeee.onrender.com
     artifacts:
