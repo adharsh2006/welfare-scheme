@@ -1,0 +1,162 @@
+[
+  {
+    "test_id": "TEST_1_UNKNOWN_SCHEME",
+    "input": "I heard farmers get ₹6,000 annually. What is that scheme?",
+    "extracted_intent": "CLUE_BASED_SCHEME_IDENTIFICATION",
+    "beneficiary": "FARMER",
+    "candidate_schemes": [
+      "myscheme-pm-kisan",
+      "myscheme-pmmvy",
+      "central-pmfby",
+      "central-pmksy-pdmc",
+      "myscheme-kcc"
+    ],
+    "official_sources": [
+      "https://www.myscheme.gov.in/schemes/kcc",
+      "https://www.myscheme.gov.in/schemes/pm-kisan",
+      "https://www.myscheme.gov.in/schemes/pmkmdy",
+      "https://www.myscheme.gov.in/schemes/pmay-u",
+      "https://www.myscheme.gov.in/schemes/pmmvy",
+      "https://www.myscheme.gov.in/hi/schemes/pmfby"
+    ],
+    "final_answer_preview": "Kisan Credit Card (KCC) is a Central Government Scheme under Ministry of Agriculture and Farmers Welfare [S1] [S4].\nKisan Credit Card (KCC) (Central Government Scheme) by Ministry of Agriculture and Farmers Welfare. Category: Agriculture an",
+    "status": "PASSED"
+  },
+  {
+    "test_id": "TEST_2_VAGUE_FARMER",
+    "input": "I am a farmer. What schemes can I apply for?",
+    "extracted_intent": "PERSONALIZED_ELIGIBILITY_DISCOVERY",
+    "beneficiary": "FARMER",
+    "candidate_schemes": [
+      "central-pmfby",
+      "central-pmksy-pdmc",
+      "myscheme-pmkmdy",
+      "myscheme-pm-kisan",
+      "live-https-www-myscheme-gov-in-schemes-pm-kisan"
+    ],
+    "official_sources": [
+      "https://www.myscheme.gov.in/schemes/pm-kisan",
+      "https://www.myscheme.gov.in/schemes/nsap-ignoaps",
+      "https://www.myscheme.gov.in/hi/schemes/pmfby",
+      "https://www.myscheme.gov.in/schemes/pmksypdmc"
+    ],
+    "final_answer_preview": "https://www.myscheme.gov.in/schemes/pm-kisan is a Central Government Scheme under Ministry of Electronics & IT [S1] [S2] [S3] [S4].\nhttps://www.myscheme.gov.in/schemes/pm-kisan (Central) by Ministry of Electronics & IT. Ok Are you sure you ",
+    "status": "PASSED"
+  },
+  {
+    "test_id": "TEST_3_CROP_DAMAGE",
+    "input": "My crops were damaged due to heavy rain. Can I receive assistance?",
+    "extracted_intent": "SCHEME_INFORMATION_QUERY",
+    "beneficiary": "FARMER",
+    "candidate_schemes": [
+      "central-pmfby",
+      "central-pmksy-pdmc",
+      "myscheme-kcc",
+      "myscheme-pmkmdy",
+      "myscheme-pm-kisan"
+    ],
+    "official_sources": [
+      "https://www.myscheme.gov.in/hi/schemes/pmfby",
+      "https://www.myscheme.gov.in/schemes/pmksypdmc"
+    ],
+    "final_answer_preview": "Pradhan Mantri Fasal Bima Yojana (PMFBY) is a Central Government Scheme under Ministry of Agriculture and Farmers Welfare [S1] [S2] [S3] [S4] [S5].\nCrop loss insurance cover for unforeseen events and localised calamities (hailstorms, landsl",
+    "status": "PASSED"
+  },
+  {
+    "test_id": "TEST_4_STUDENT_SCHOLARSHIP",
+    "input": "My daughter is studying engineering. What scholarships are available?",
+    "extracted_intent": "SCHEME_INFORMATION_QUERY",
+    "beneficiary": "STUDENT",
+    "candidate_schemes": [
+      "tn-pudhumai-penn",
+      "myscheme-csss-cus",
+      "tn-tamil-pudhalvan"
+    ],
+    "official_sources": [
+      "https://tils.tn.gov.in/schemes",
+      "https://tils.tn.gov.in/schemes",
+      "https://www.myscheme.gov.in/schemes/csss-cus"
+    ],
+    "final_answer_preview": "Moovalur Ramamirtham Ammaiyar Ninaivu Pudhumai Penn Thittam is a State Government Scheme (Tamil Nadu) under Social Welfare and Women Empowerment Department, Government of Tamil Nadu [S1] [S2] [S4] [S7].\nMoovalur Ramamirtham Ammaiyar Ninaivu",
+    "status": "PASSED"
+  },
+  {
+    "test_id": "TEST_5_6_LIVE_RETRIEVAL",
+    "input": "What is the latest 2026 deadline for PM-KISAN?",
+    "extracted_intent": "SCHEME_INFORMATION_QUERY",
+    "beneficiary": "UNKNOWN",
+    "candidate_schemes": [
+      "myscheme-pm-kisan",
+      "live-https-www-myscheme-gov-in-schemes-pm-kisan"
+    ],
+    "official_sources": [
+      "https://www.myscheme.gov.in/schemes/pm-kisan",
+      "https://www.myscheme.gov.in/schemes/pm-kisan"
+    ],
+    "final_answer_preview": "Pradhan Mantri Kisan Samman Nidhi (PM-KISAN) is a Central Government Scheme under Ministry of Agriculture and Farmers Welfare [S1] [S2] [S3] [S5] [S6].\nOnline via Common Service Centres (CSCs) or PM-KISAN portal: verify Aadhaar, upload land",
+    "status": "PASSED"
+  },
+  {
+    "test_id": "TEST_7_NO_MATCH",
+    "input": "What is the ₹99,000 SpaceX Mars Citizen Grant 2026?",
+    "extracted_intent": "CLUE_BASED_SCHEME_IDENTIFICATION",
+    "beneficiary": "UNKNOWN",
+    "candidate_schemes": [],
+    "official_sources": [],
+    "final_answer_preview": "ABSTAINED (Verification Guardrail): Insufficient official evidence was retrieved to verify this answer. To avoid providing misleading information, please check the official myScheme portal (https://www.myscheme.gov.in/) or visit your neares",
+    "status": "PASSED"
+  },
+  {
+    "test_id": "TEST_8_IDEMPOTENT_INGEST",
+    "input": "repeat upsert",
+    "extracted_intent": "INGEST",
+    "beneficiary": null,
+    "candidate_schemes": [],
+    "official_sources": [],
+    "final_answer_preview": "unchanged=24",
+    "status": "PASSED"
+  },
+  {
+    "test_id": "TEST_9_TANGLISH",
+    "input": "Vivasayigalukku 6000 roobai tharura scheme enna?",
+    "extracted_intent": "CLUE_BASED_SCHEME_IDENTIFICATION",
+    "beneficiary": "FARMER",
+    "candidate_schemes": [
+      "myscheme-pm-kisan",
+      "central-pmfby",
+      "central-pmksy-pdmc",
+      "myscheme-pmmvy",
+      "myscheme-kcc"
+    ],
+    "official_sources": [
+      "https://www.myscheme.gov.in/schemes/kcc",
+      "https://www.myscheme.gov.in/schemes/pm-kisan",
+      "https://www.myscheme.gov.in/schemes/pmkmdy",
+      "https://www.myscheme.gov.in/schemes/srms",
+      "https://www.myscheme.gov.in/hi/schemes/pmfby",
+      "https://www.myscheme.gov.in/schemes/pmksypdmc"
+    ],
+    "final_answer_preview": "கிசான் கிரெடிட் கார்டு (KCC): 18 முதல் 75 வயதுக்குட்பட்ட விவசாயிகளுக்கு ₹3 லட்சம் வரை குறுகிய கால பயிர் மற்றும் வேளாண் கடன் வசதி வழங்கப்படுகிறது.\n\nபிரதமர் கிசான் சம்மான் நிதி (PM-KISAN): விவசாய நிலம் வைத்திருக்கும் தகுதியான விவசாய குடும்பங்",
+    "status": "PASSED"
+  },
+  {
+    "test_id": "TEST_10_MULTI_INTENT_FARMER_IRRIGATION",
+    "input": "I am a farmer. I heard the government provides ₹6,000 annually. I also need support for irrigation. What benefits can I receive?",
+    "extracted_intent": "CLUE_BASED_SCHEME_IDENTIFICATION",
+    "beneficiary": "FARMER",
+    "candidate_schemes": [
+      "myscheme-pm-kisan",
+      "central-pmksy-pdmc",
+      "myscheme-pmmvy",
+      "central-pmfby",
+      "myscheme-pmkmdy"
+    ],
+    "official_sources": [
+      "https://www.myscheme.gov.in/schemes/pmksypdmc",
+      "https://www.myscheme.gov.in/schemes/pm-kisan",
+      "https://www.myscheme.gov.in/schemes/pmmvy"
+    ],
+    "final_answer_preview": "Pradhan Mantri Krishi Sinchayee Yojana: Per Drop More Crop (PMKSY) is a Central Government Scheme under Ministry of Agriculture and Farmers Welfare [S1] [S2] [S3] [S4].\nFinancial assistance and subsidy for installing Drip Irrigation and Spr",
+    "status": "PASSED"
+  }
+]
