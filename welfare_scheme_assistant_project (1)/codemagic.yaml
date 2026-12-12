@@ -1,0 +1,19 @@
+workflows:
+  android-apk-workflow:
+    name: Build Welfare Scheme Assistant APK
+    max_build_duration: 60
+    environment:
+      flutter: stable
+    scripts:
+      - name: Locate Flutter App & Build Release APK
+        script: |
+          APP_DIR="flutter_app"
+          if [ ! -d "$APP_DIR" ] && [ -d "welfare_scheme_assistant_project/flutter_app" ]; then
+            APP_DIR="welfare_scheme_assistant_project/flutter_app"
+          fi
+          cd "$APP_DIR"
+          flutter create . --project-name welfare_scheme_assistant
+          flutter pub get
+          flutter build apk --release --dart-define=API_BASE_URL=https://welfare-scheme-assistant-project.onrender.com
+    artifacts:
+      - "**/build/app/outputs/flutter-apk/app-release.apk"

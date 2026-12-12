@@ -1,0 +1,20 @@
+[
+  {
+    "timestamp": "2026-12-12T05:25:52.114060+00:00",
+    "event": "seed_official_schemes",
+    "status": "success",
+    "detail": "Loaded 17 verified official schemes: {'added': 17, 'updated': 0, 'unchanged': 0}"
+  },
+  {
+    "timestamp": "2026-12-12T07:36:48.192878+00:00",
+    "event": "seed_official_schemes",
+    "status": "completed",
+    "detail": "Upserted 19 seed schemes: {'added': 2, 'updated': 0, 'unchanged': 17}"
+  },
+  {
+    "timestamp": "2026-12-12T07:53:11.037988+00:00",
+    "event": "seed_official_schemes",
+    "status": "completed",
+    "detail": "Upserted 24 seed schemes: {'added': 5, 'updated': 0, 'unchanged': 19}"
+  }
+]
